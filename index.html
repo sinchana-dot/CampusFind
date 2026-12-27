@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusFind · Lost &amp; found</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><nav><strong><span>⌖</span> CampusFind</strong><button id="home" class="on">Item board</button><button id="perf">Performance</button><button id="review">Reviewer</button><button class="primary" id="add">＋ Report item</button></nav></header>
+<main><section id="board"><div class="hero">
+<small>CAMPUS NOTICEBOARD</small><h1>Lost &amp; found</h1><p>Find a missing item or help return one.</p>
+<svg aria-hidden="true" viewBox="0 0 460 210"><circle cx="330" cy="88" r="78" fill="#fcd26e"/><path d="M0 205Q50 120 170 154T480 110V220H0" fill="#95b4f6"/>
+<g stroke="#20325a" stroke-width="3" stroke-linejoin="round" fill="#fffbef">
+<path d="M55 195V95H385V195M45 96L70 77H374L396 96Z" fill="#f9a786"/>
+<path d="M55 195V95H385V195M142 195V72H298V195M132 72L220 25L308 72Z"/>
+<circle cx="220" cy="53" r="11"/><path d="M220 45V53L226 55M165 86V184M180 86V184M260 86V184M275 86V184M135 184H305V195H135Z"/>
+<path d="M199 184V128A21 21 0 0 1 241 128V184Z" fill="#516be1"/>
+<path id="w" d="M74 114H90V135H74Z M105 114H121V135H105Z M74 150H90V171H74Z M105 150H121V171H105Z" fill="#9ac6f4"/><use href="#w" x="243"/>
+<path d="M0 196H460M30 201V160M411 202V145"/><g fill="#56b493"><ellipse cx="30" cy="142" rx="23" ry="39"/><ellipse cx="411" cy="126" rx="27" ry="48"/></g>
+<path d="M109 44Q78 6 59 40Q45 66 87 91Q101 75 109 44Z" fill="#ff7357" transform="rotate(-12 85 54)"/><circle cx="83" cy="47" r="10"/></g></svg></div>
+<div class="tools"><input type="search" id="search" placeholder="Search by item, category or CF-1001" aria-label="Search items"><select id="sort" aria-label="Sort by"><option value="">Board order</option><option value="date">Newest date</option><option value="name">Name A–Z</option></select><select id="algo" aria-label="Algorithm"><option>Insertion</option><option>Bubble</option></select></div>
+<div class="row" id="filters"></div><div id="cards">Loading items…</div><div id="pages" class="row"></div></section>
+<section id="panel" hidden></section><footer>CampusFind · Synthetic demo only · Never enter personal information</footer></main>
+<dialog><button id="close" aria-label="Close">×</button><div id="inside"></div></dialog><div role="status" id="toast" hidden></div>
+<script type="module" src="/ui.js"></script></body></html>
