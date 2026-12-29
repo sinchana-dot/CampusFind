@@ -8,8 +8,17 @@ writeFileSync('dist/server/index.js',files['/engine.js']+'\n'+read('api.js','utf
 export default {async fetch(req,env){
   const path=new URL(req.url).pathname
   if(path==='/api') {
-    try {return await api(req,env)}
-    catch {return Response.json({error:'Could not read the board.'},{status:500})}
+    const origin=req.headers.get('Origin')
+    const pagesOrigin='https://sinchana-dot.github.io'
+    const cors=origin===pagesOrigin
+    const headers=cors?{'Access-Control-Allow-Origin':pagesOrigin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Reviewer','Vary':'Origin'}:{}
+    if(req.method==='OPTIONS') return new Response(null,{status:cors?204:403,headers})
+    let result
+    try {result=await api(req,env)}
+    catch {result=Response.json({error:'Could not read the board.'},{status:500})}
+    const response=new Response(result.body,{status:result.status,headers:result.headers})
+    for(const [k,v] of Object.entries(headers)) response.headers.set(k,v)
+    return response
   }
   const file=path==='/'?'/index.html':path
   if(!files[file]) return new Response('Missing',{status:404})
