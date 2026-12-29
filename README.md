@@ -2,7 +2,9 @@
 
 Campus lost-and-found demo with a searchable noticeboard, private FIFO claim review and a live algorithm lab.
 
-[Open the hosted demo](https://campusfind-dsa.amazingbay512.chatgpt.site)
+[Open the GitHub Pages demo](https://sinchana-dot.github.io/CampusFind/)
+
+The `gh-pages` branch serves the browser frontend. It connects to the existing ChatGPT Sites Worker API and D1 database for shared persistent state. The original hosted demo is retained as a functional fallback.
 
 Use fictional items, aliases and clues only. Never enter real IDs or contact details.
 This is an AI-generated reference implementation for learning and testing. The course requires individual implementation and explanation of the core algorithms.
