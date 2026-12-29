@@ -19,7 +19,7 @@ function notify(message) {
 }
 async function sync(body) {
   try {
-    const res=await fetch('/api',{headers:{'Content-Type':'application/json','X-Reviewer':key},method:body?'POST':'GET',body:body?JSON.stringify({...body,version:data.version}):undefined})
+    const res=await fetch('https://campusfind-dsa.amazingbay512.chatgpt.site/api',{headers:{'Content-Type':'application/json','X-Reviewer':key},method:body?'POST':'GET',body:body?JSON.stringify({...body,version:data.version}):undefined})
     const result=await res.json()
     if(!res.ok) throw Error(result.error)
     data=result;idx=indexes(data.items)
